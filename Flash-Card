@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>3D Card Carousel - Detailed Version</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(135deg, #0d0d17, #202233);
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+        color: #fff;
+    }
+
+    .container {
+        perspective: 1400px;
+    }
+
+    .carousel {
+        width: 350px;
+        height: 450px;
+        position: relative;
+        transform-style: preserve-3d;
+        transition: transform 1s;
+    }
+
+    .card {
+        width: 250px;
+        height: 380px;
+        background: #fff;
+        color: #000;
+        border-radius: 18px;
+        box-shadow: 0 15px 45px rgba(0, 0, 0, 0.35);
+        position: absolute;
+        top: 30px;
+        left: 50px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        transition: 0.35s ease;
+    }
+
+    .card:hover {
+        transform: scale(1.07);
+        box-shadow: 0 18px 60px rgba(255, 255, 255, 0.35);
+    }
+
+    .card img {
+        width: 100%;
+        height: 160px;
+        object-fit: cover;
+    }
+
+    .content {
+        padding: 15px;
+        text-align: center;
+    }
+
+    .content h2 {
+        margin: 10px 0 5px;
+        font-size: 1.3rem;
+        color: #222;
+    }
+
+    .content p {
+        font-size: 0.9rem;
+        color: #444;
+        line-height: 1.4;
+    }
+
+    .btns {
+        position: absolute;
+        bottom: -90px;
+        width: 100%;
+        text-align: center;
+    }
+
+    button {
+        padding: 12px 26px;
+        margin: 0 10px;
+        border: none;
+        background: #00d0ff;
+        color: #fff;
+        font-size: 17px;
+        font-weight: bold;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    button:hover {
+        background: #0097cc;
+        transform: scale(1.08);
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="carousel" id="carousel">
+
+        <div class="card" style="transform: rotateY(0deg) translateZ(350px);">
+            <img src="https://images.unsplash.com/photo-1503264116251-35a269479413" />
+            <div class="content">
+                <h2>Mountains</h2>
+                <p>Experience breathtaking views from some of the world’s tallest peaks.</p>
+            </div>
+        </div>
+
+        <div class="card" style="transform: rotateY(72deg) translateZ(350px);">
+            <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb" />
+            <div class="content">
+                <h2>Beaches</h2>
+                <p>Relax on warm sand and enjoy crystal-clear blue waters.</p>
+            </div>
+        </div>
+
+        <div class="card" style="transform: rotateY(144deg) translateZ(350px);">
+            <img src="https://images.unsplash.com/photo-1491553895911-0055eca6402d" />
+            <div class="content">
+                <h2>City Life</h2>
+                <p>Explore vibrant cityscapes full of culture, lights, and excitement.</p>
+            </div>
+        </div>
+
+        <div class="card" style="transform: rotateY(216deg) translateZ(350px);">
+            <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e" />
+            <div class="content">
+                <h2>Forest</h2>
+                <p>Find peace in the heart of nature with lush green surroundings.</p>
+            </div>
+        </div>
+
+        <div class="card" style="transform: rotateY(288deg) translateZ(350px);">
+            <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee" />
+            <div class="content">
+                <h2>Desert</h2>
+                <p>Discover the beauty of golden sands and dramatic dusks.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="btns">
+        <button onclick="rotate(-1)">⟵ Prev</button>
+        <button onclick="rotate(1)">Next ⟶</button>
+    </div>
+</div>
+
+<script>
+    let angle = 0;
+
+    function rotate(direction) {
+        angle += direction * -72;
+        document.getElementById("carousel").style.transform =
+            `rotateY(${angle}deg)`;
+    }
+</script>
+
+</body>
+</html>
